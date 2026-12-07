@@ -1,0 +1,2445 @@
+<html>
+
+<head>
+
+<title>Coupling CASE & EnergyPLAN</title>
+
+<style>
+.responsive-image
+{
+    width: 100%;
+    height: auto;
+    border: 0;
+}
+h1 
+ {
+  font-size: 2.5rem;
+  color: black;
+  margin-bottom: 10px;
+  font-family:'Arial';
+  text-align:center;
+ }
+ h2 
+ {
+  font-size: 2rem;
+  color: black;
+  margin-bottom: 10px;
+  margin-bottom: 10px;
+  font-family:'Arial';
+  text-align:center;
+ }
+ h3 
+ {
+  font-size: 1.5rem;
+  color: black;
+  margin-bottom: 5px;
+  font-family:'Arial';
+  text-align:center;
+ }
+ p 
+ {
+  font-size: 1.2rem;
+  color: black;
+  margin-top: 0px;
+  margin-bottom: 10px;
+  font-family:'Arial';
+  text-align:justify;
+ }
+ .pc 
+ {/*paragraph centered*/
+  font-size: 1.2rem;
+  color: black;
+  margin-top: 0px;
+  margin-bottom: 5px;
+  font-family:'Arial';
+  text-align:center;
+ }
+ ol 
+ {
+  font-size: 1.2rem;
+  color: black;
+  margin-bottom: 5px;
+  font-family:'Arial';
+ }
+ li 
+ {
+  font-size: 1.2rem;
+  color: black;
+  margin-bottom: 5px;
+  font-family:'Arial';
+ }
+</style>
+
+</head>
+
+<body>
+
+<h1>Coupling CASE and EnergyPLAN</h1>
+
+<p><span style='font-family:"Calibri",sans-serif;font-size: 1.2rem'>April, 2024 • 20 minutes to read</span></p>
+<p>&nbsp;</p>
+
+<p>EnergyPLAN is a software which is used to model and analyze power systems. This software
+simulates power system quantities of interest on hourly level for the needs of
+calculating energy balances, gas emissions and costs on annual basis. EnergyPLAN analyses comprise energy production and consumption in the sectors of electricity, heating, and traffic; carbon-dioxide emissions; and updated annual costs with investment and exploitation characteristics. More details about EnergyPLAN could be found at </span><a href="http://www.energyplan.eu">www.energyplan.eu</a>. However, EnergyPLAN does consider power grid. That is the reason why special module of CASE has been developed in order to read EnergyPLAN output and perform load flow calculations taking into account power system as whole.</p>
+
+<p>Power system simulation model is created in CASE. <u>A limitation concerning coupling with EnergyPLAN, at current CASE version, is that the area in which production and consumption are adjusted according to EnergyPLAN output should be the first area in the simulation model</u>. Example is shown in the figure below. Area “RS”, in which electricity consumption and production are adjusted in accordance with EnergyPLAN output, is number 1. In addition, area swing generator is defined for this area since area balance is also input data from EnergyPLAN. Production of area swing generator is adjusted during load flow calculation in order to achieve specified area balance which is input data for CASE exported
+from EnergyPLAN.</p>
+
+<p class=pc><<img border=0 width=525 height=470 src="Coupling CASE & EnergyPLAN_files/image001.jpg"></p>
+
+<p class=pc><b>Fig.&nbsp;1. Area in which production and consumption are adjusted according to EnergyPLAN output should be the first area in power simulation model.</b></p>
+
+<p>A procedure that should be followed is made of the following steps:</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>1.&nbsp;Loading power system simulation model</b>
+– Power simulation model is loaded in CASE. In this particular case a model “20221206_1930_FO2-RS+RO+BG+HU+HR+ME+MK-22.03.2023.zip” that contains seven areas (RS-Serbia, RO-Romania, BG-Bulgaria, HU-Hungary, HR-Croatia, ME-Montenegro, and MK-North Macedonia) is loaded into CASE;</p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
+l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
+style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>2.<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
+style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
+11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>Launching EnergyPLAN
+module</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
+line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
+This is done by clicking button <b style='mso-bidi-font-weight:normal'>EnergyPLAN</b>
+in the ribbon tab <b style='mso-bidi-font-weight:normal'>Planning</b> as shown
+in the next figure.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape
+ id="Picture_x0020_2" o:spid="_x0000_i1030" type="#_x0000_t75" style='width:824.25pt;
+ height:205.5pt;visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="Coupling CASE & EnergyPLAN_files/image004.jpg"
+  o:title=""/>
+</v:shape><![endif]--><![if !vml]><img border=0 width=1099 height=274
+src="Coupling CASE & EnergyPLAN_files/image004.jpg" v:shapes="Picture_x0020_2"><![endif]></span><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:216.0pt;text-indent:36.0pt'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;2. Launching EnergyPLAN module.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify;text-indent:16.8pt'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Layout of CASE EnergyPLAN module is given
+in the next figure.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify;text-indent:16.8pt'><span
+style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape id="Picture_x0020_3"
+ o:spid="_x0000_i1029" type="#_x0000_t75" style='width:706.5pt;height:471.75pt;
+ visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="Coupling CASE & EnergyPLAN_files/image006.jpg"
+  o:title=""/>
+</v:shape><![endif]--><![if !vml]><img border=0 width=942 height=629
+src="Coupling CASE & EnergyPLAN_files/image006.jpg" v:shapes="Picture_x0020_3"><![endif]></span><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:216.0pt;text-indent:36.0pt'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;3. EnergyPLAN module.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;
+margin-left:15.3pt;text-align:justify;text-indent:1.4pt'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>As shown in the previous figure, there
+are two tables:<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:52.7pt;text-align:justify;text-indent:-17.85pt;mso-list:l2 level1 lfo2'><![if !supportLists]><span
+style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
+Symbol'><span style='mso-list:Ignore'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>upper
+one contains generators of various types (hydro, coal fired, gas fired,
+nuclear, wind…) the electricity production from EnergyPLAN output is
+distributed on. This table is loaded from one textual file which contains
+generators’ names and distribution factors. The file is shown below. <o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##Generating Units List File<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>**************************<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>Name, Participation Factor<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>**************************<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-Thermal-GasFired<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTTZRE5, 0.1666<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTTNSA52, 0.1666 <o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTTNSA51, 0.1666 <o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTTPAN21, 0.1666 <o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTTPAN22, 0.1666 <o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTTPAN23, 0.1666 <o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-Thermal-CoalFired<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTMORA5, 0.01<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKSTA52, 0.01<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKSTA51, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKOLU55, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKOLU54, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKOLU53, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKOLU52, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTKOLU51, 0.01<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTB12, 0.12<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTB11, 0.12<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTA24, 0.08<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTA23, 0.09<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTA22, 0.09<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTA21, 0.09<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTA12, 0.09<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTENTA11, 0.09<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTDRMN12, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JTDRMN11, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-Thermal-Nuclear<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>NUC1, 0.25<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>NUC2, 0.15<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>NUC3, 0.2<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>NUC4, 0.4<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-HPP<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHZVOR51, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHVRL35, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHVRL25,0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHVRL15, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHUVAC5, 0.01<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHPOTP51, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHPIRO5, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHKBRO5, 0.02<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHDJE25, 0.1<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHDJE111, 0.4<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHBIST2, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHBBAS22, 0.15<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JHBBAS21, 0.15<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-RHPP<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JRHBBA22, 0.5<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JRHBBA21, 0.5<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-WPP,<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JVBANT1, 0.1<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JVJBAN2, 0.5<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWCIBU11, 0.1<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWCIBU12, 0.1<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWKOVA21, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWKOVA22, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWALIB51, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWKOSA51, 0.025<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JWKOSA52, 0.025<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>##GU-SPP,<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JBPSOL51, 0.05<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JVRSOL41, 0.3<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JNSSOL1, 0.1<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JKRSOL41, 0.2<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JSOLBA1, 0.2<o:p></o:p></span></p>
+
+<p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
+margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
+style='font-size:10.0pt;line-height:107%;font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast;
+color:#0070C0'>JSNEGO1, 0.1<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:52.7pt;text-align:justify'><span style='font-size:10.0pt;
+line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast;color:#0070C0'>JVSOLA5, 0.05<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:16.8pt;text-align:justify'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>User can open and edit this file in any
+text editor, such as Notepad, WordPad, Notepad++, etc.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:16.8pt;text-align:justify'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Generators are classified in groups
+according to their types. For instance, the first group is group gas-fired <b
+style='mso-bidi-font-weight:normal'>t</b>hermal <b style='mso-bidi-font-weight:
+normal'>p</b>ower <b style='mso-bidi-font-weight:normal'>p</b>lants (TPP). It
+contains six generators with equal distribution power factors 0.1666. This
+means that total electricity production of gas-fired TPPs, which is defined in
+EnergyPLAN output file, is distributed equally to these six units.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
+l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
+style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>3.<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
+style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
+11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>Loading list of
+generators</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
+line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
+Selection of a list of generators is done by clicking button <b
+style='mso-bidi-font-weight:normal'>Load Generating Units List</b></span><span
+lang=SR-CYRL-RS style='font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast;mso-ansi-language:SR-CYRL-RS'>.
+</span><span lang=SR-LATN-RS style='font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast;mso-ansi-language:SR-LATN-RS'>Windows
+open </span><span style='font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>file dialog appears in
+which user selects textual file for loading. Next figure shows first tab with
+run of river HPPs loaded. There are seven tabs, one for each type of generator.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-align:justify;text-indent:16.8pt'><span
+style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape id="Picture_x0020_4"
+ o:spid="_x0000_i1028" type="#_x0000_t75" style='width:783pt;height:519.75pt;
+ visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="Coupling CASE & EnergyPLAN_files/image008.jpg"
+  o:title=""/>
+</v:shape><![endif]--><![if !vml]><img border=0 width=1044 height=693
+src="Coupling CASE & EnergyPLAN_files/image008.jpg" v:shapes="Picture_x0020_4"><![endif]></span><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:252.0pt;text-indent:36.0pt'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;4. List of generators loaded.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
+l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
+style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>4.<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
+style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
+11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>Loading EnergyPLAN
+output file</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
+line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
+Selection of EnergyPLAN output file is done by clicking button <b
+style='mso-bidi-font-weight:normal'>Load EnergyPLAN Results</b>. User selects
+EnergyPLAN output file in open file dialog window. The next figure shows data
+imported from EnergyPLAN output file and listed in lower table. <o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape
+ id="Picture_x0020_7" o:spid="_x0000_i1027" type="#_x0000_t75" style='width:784.5pt;
+ height:519.75pt;visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="Coupling CASE & EnergyPLAN_files/image010.jpg"
+  o:title=""/>
+</v:shape><![endif]--><![if !vml]><img border=0 width=1046 height=693
+src="Coupling CASE & EnergyPLAN_files/image010.jpg" v:shapes="Picture_x0020_7"><![endif]></span><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:288.0pt;text-indent:36.0pt'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;5. Loaded scenarios.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>There
+are 8784 scenarios, each for every hour in a year of 366 days. Data for each
+scenario, i.e. hour, are given in corresponding row. There are 14 columns in
+the table:<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>I<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Run</span></b><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
+minor-fareast'> – this logical flag determines if load flow calculation for
+particular scenario is carried out.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>II<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Hour </span></b><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
+minor-fareast'>– number of an hour in a year.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>III<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Demand [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Total electricity load excluding
+cooling and electric boilers. It should be underlined that sum of total electricity
+load, cooling and electric boilers loads is distributed on all loads in the
+first area proportionally to their initial values.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>IV<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Cooling Demand [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Total electricity cooling load
+discussed previously.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>V<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>HPP</span></b><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
+minor-fareast'>-<b style='mso-bidi-font-weight:normal'>RoR [MW]</b> –
+Production in all run of river HPPs.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>VI<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>WPP [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Production in all <b style='mso-bidi-font-weight:
+normal'>w</b>ind <b style='mso-bidi-font-weight:normal'>p</b>ower <b
+style='mso-bidi-font-weight:normal'>p</b>lants (WPP).<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>VII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>SPP [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Production in all <b style='mso-bidi-font-weight:
+normal'>s</b>olar <b style='mso-bidi-font-weight:normal'>p</b>ower <b
+style='mso-bidi-font-weight:normal'>p</b>lants (SPP).<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>VIII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>TPP-Coal [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Production in all coal-fired TPPs.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>IX<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>TPP-Gas [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Production in all gas-fired TPPs.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>X<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>RHPP-Load [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Consumption of all reversible HPPs.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>XI<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>RHPP-Gen [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Production (generation) of all
+reversible HPPs.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>XII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>HH EB [MW]</span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'> – Electric boilers demand discussed
+previously under III.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>XIII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Import [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Import of the first area in MW.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>XIV<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>Export [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Export of the first area in MW.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
+-14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span>XV<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>CEEP [MW] </span></b><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'>– Critical exportable excess electricity
+production. This parameter is not considered in the current version.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
+l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
+style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>5.<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
+style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
+11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>Running scenarios</span></b><span
+style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
+minor-fareast'> </span><span style='font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>– Carrying out load
+flow calculation for all scenarios whose flag “Run” is TRUE is done by clicking
+button <b style='mso-bidi-font-weight:normal'>Run</b>. CASE creates separate
+thread in which load flow calculations are executed and changes title of the
+button <b style='mso-bidi-font-weight:normal'>Run</b> into <b style='mso-bidi-font-weight:
+normal'>Stop</b>.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
+style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape id="Picture_x0020_8"
+ o:spid="_x0000_i1026" type="#_x0000_t75" style='width:810.75pt;height:542.25pt;
+ visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="Coupling CASE & EnergyPLAN_files/image012.jpg"
+  o:title=""/>
+</v:shape><![endif]--><![if !vml]><img border=0 width=1081 height=723
+src="Coupling CASE & EnergyPLAN_files/image012.jpg" v:shapes="Picture_x0020_8"><![endif]></span><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;
+margin-left:216.0pt;text-indent:36.0pt'><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;6.
+Running calculations for the scenarios.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>User
+can stop calculation thread by clicking button <b style='mso-bidi-font-weight:
+normal'>Stop</b>. <o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Child
+window “Converge and Results” contains information about load flow calculation
+convergence for every scenario (hour) as shown in the figure below. In the
+particular example shown in the figure it could be seen that power flow case
+number 879, which corresponds to row number 879 in lower table in the previous
+figure, diverged. In case of divergence, CASE automatically creates power
+system simulation model for that particular case in binary format. The name of
+the model, in this particular case, is “Power Flow Case 879 - Diverged.cpsm”. That
+simulation model is saved in the folder where initial simulation model is
+saved. So, user has possibility to open this simulation model afterwards and
+analyze cause(s) of divergence. In the next figure can also bee seen that power
+flow case number 880 converged with “Maximum number of outer loop iterations
+met”. This means that maximum number of outer loop iterations, which are
+specified by user for backward-looking algorithm, is reached. More details
+about backward-looking algorithm could be found at </span><a
+href="Backward_Looking_Algorithm.htm"><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Backward-Looking
+Algorithm</span></a><span style='font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape
+ id="Picture_x0020_9" o:spid="_x0000_i1025" type="#_x0000_t75" style='width:786pt;
+ height:339.75pt;visibility:visible;mso-wrap-style:square'>
+ <v:imagedata src="Coupling CASE & EnergyPLAN_files/image013.jpg"
+  o:title=""/>
+</v:shape><![endif]--><![if !vml]><img border=0 width=1048 height=453
+src="Coupling CASE & EnergyPLAN_files/image013.jpg" v:shapes="Picture_x0020_9"><![endif]></span><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;
+margin-left:216.0pt;text-indent:36.0pt'><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;7.
+Convergence of every power flow case.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
+l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
+style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>6.<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
+style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
+11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
+"Times New Roman";mso-fareast-theme-font:minor-fareast'>Viewing results of
+calculation</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
+line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
+User can view calculation results in “Convergence and Results” window by
+clicking button <b style='mso-bidi-font-weight:normal'>Print Scenarios Report
+in Output Window</b>. Scenarios can be sorted in three ways:<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'><![if !supportLists]><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:Arial'><span
+style='mso-list:Ignore'>1)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Table
+Sorting – this is exactly in the same way as scenarios appear in the table.</span><span
+style='font-size:10.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
+"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
+minor-fareast'><o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'><![if !supportLists]><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:Arial'><span
+style='mso-list:Ignore'>2)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Most
+Overloaded Branch – scenarios are sorted in descending order starting from the
+one in which appears the highest load of a particular branch (line or
+transformer).<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'><![if !supportLists]><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:Arial'><span
+style='mso-list:Ignore'>3)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
+</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Active
+Power Losses – scenarios are sorted in descending order starting from the one
+in which appears the highest losses of active power.<o:p></o:p></span></p>
+
+<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
+mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>In
+the text that follows first scenarios are sorted in accordance to the second
+option: Most Overloaded Branch. First four scenarios are listed because entire
+report contains 8784 scenarios and is textually very large. As can be seen, the
+highest overload occurs in scenario number 8778 in which 110&nbsp;kV line JBOR2
+52 JBOR1 51 1 is loaded around 125.6%, i.e. overloaded 25.6%. Next two are
+scenarios number 8780 and 8516 in which the same line is loaded around 121.8%.
+The fourth one is scenario number 7237 in which line JPANC251 JPANC152 2 is
+loaded around 103.3%.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>-------- Power Flow Case 8778
+---------<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SYSTEM SWING:VAEC4011 | SWING AREA:BG
+| ACTIVE POWER:4077.1 MW<span style='mso-spacerun:yes'>   </span>REACTIVE
+POWER:1462.6 MVAr <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><span
+style='mso-spacerun:yes'>                             </span>S Y S T E M<span
+style='mso-spacerun:yes'>        </span>S U M M A R Y<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|AREA|<span
+style='mso-spacerun:yes'>               </span>ACTIVE POWER<span
+style='mso-spacerun:yes'>  </span>[MW]<span
+style='mso-spacerun:yes'>                </span>|<span
+style='mso-spacerun:yes'>       </span>REACTIVE POWER<span
+style='mso-spacerun:yes'>   </span>[MVAr]<span style='mso-spacerun:yes'>     
+</span><span style='mso-spacerun:yes'>       </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|<span style='mso-spacerun:yes'>   
+</span>|GENERATION<span style='mso-spacerun:yes'>  </span>LOAD<span
+style='mso-spacerun:yes'>   </span>LOSSES<span style='mso-spacerun:yes'>  
+</span>DESEXP EXPORT TRANZIT|GENERATION<span style='mso-spacerun:yes'> 
+</span>LOAD<span style='mso-spacerun:yes'>     </span>LOSSES<span
+style='mso-spacerun:yes'>  </span>EXPORT TRANZIT|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RS<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>5359.6<span
+style='mso-spacerun:yes'>   </span>6793.0 288.271 -1721.0 -1721.6<span
+style='mso-spacerun:yes'>  </span>1453.1|<span style='mso-spacerun:yes'> 
+</span>1922.1<span style='mso-spacerun:yes'>   </span>1165.9<span
+style='mso-spacerun:yes'>    </span>871.09<span style='mso-spacerun:yes'> 
+</span>-114.9<span style='mso-spacerun:yes'>   </span>591.4|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RO<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>520.0<span
+style='mso-spacerun:yes'>    </span>640.0 113.170<span
+style='mso-spacerun:yes'>     </span>ndf<span style='mso-spacerun:yes'> 
+</span>-233.2<span style='mso-spacerun:yes'>  </span>1081.3|<span
+style='mso-spacerun:yes'>    </span>72.0<span style='mso-spacerun:yes'>   
+</span>239.1<span style='mso-spacerun:yes'>   </span>648.545<span
+style='mso-spacerun:yes'>  </span>-815.6<span style='mso-spacerun:yes'>  
+</span>293.9|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HU<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>701.3<span
+style='mso-spacerun:yes'>    </span>671.5<span style='mso-spacerun:yes'>  
+</span>7.859<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>    </span>21.9<span style='mso-spacerun:yes'>  
+</span>325.1|<span style='mso-spacerun:yes'>    </span>-1.8<span
+style='mso-spacerun:yes'>    </span>379.7<span style='mso-spacerun:yes'> 
+</span>-534.201<span style='mso-spacerun:yes'>   </span>152.7<span
+style='mso-spacerun:yes'>    </span>76.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BG<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>4077.1<span
+style='mso-spacerun:yes'>    </span>180.7 131.498<span
+style='mso-spacerun:yes'>   </span>slack<span style='mso-spacerun:yes'> 
+</span>3764.9<span style='mso-spacerun:yes'>     </span>0.0|<span
+style='mso-spacerun:yes'>  </span>1462.6<span style='mso-spacerun:yes'>    
+</span>43.4<span style='mso-spacerun:yes'>   </span>994.039<span
+style='mso-spacerun:yes'>   </span>425.2<span style='mso-spacerun:yes'>    
+</span>0.0|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|MK<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>270.0<span style='mso-spacerun:yes'> 
+</span>20.221<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-290.2<span style='mso-spacerun:yes'>  
+</span>494.5|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>     </span>74.0<span style='mso-spacerun:yes'>  
+</span>105.015<span style='mso-spacerun:yes'>  </span>-179.0<span
+style='mso-spacerun:yes'>     </span>5.8|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HR<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>466.2<span style='mso-spacerun:yes'> 
+</span>22.764<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-489.0<span style='mso-spacerun:yes'>  
+</span>650.8|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>174.0<span style='mso-spacerun:yes'> 
+</span>-297.163<span style='mso-spacerun:yes'>   </span>123.2<span
+style='mso-spacerun:yes'>    </span>41.5|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SI<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>888.0<span
+style='mso-spacerun:yes'>    </span>595.2<span style='mso-spacerun:yes'> 
+</span>12.443<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>280.4<span style='mso-spacerun:yes'>  
+</span>528.3|<span style='mso-spacerun:yes'>   </span>143.1<span
+style='mso-spacerun:yes'>    </span>178.6<span style='mso-spacerun:yes'>  
+</span>-62.222<span style='mso-spacerun:yes'>    </span>26.7<span
+style='mso-spacerun:yes'>    </span>39.3|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BA<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>818.4<span
+style='mso-spacerun:yes'>    </span>418.4<span style='mso-spacerun:yes'>  
+</span>5.186<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>394.8<span style='mso-spacerun:yes'>  
+</span>182.6|<span style='mso-spacerun:yes'>   </span>340.5<span
+style='mso-spacerun:yes'>    </span>112.0<span style='mso-spacerun:yes'> 
+</span>-172.639<span style='mso-spacerun:yes'>   </span>401.2<span
+style='mso-spacerun:yes'>  </span><span style='mso-spacerun:yes'> </span>149.0|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|ME<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>460.3<span
+style='mso-spacerun:yes'>   </span>1280.0<span style='mso-spacerun:yes'> 
+</span>39.640<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-859.3<span style='mso-spacerun:yes'>   
+</span>43.7|<span style='mso-spacerun:yes'>   </span>220.4<span
+style='mso-spacerun:yes'>     </span>70.0<span style='mso-spacerun:yes'>  
+</span>305.085<span style='mso-spacerun:yes'>  </span>-154.7<span
+style='mso-spacerun:yes'>     </span>8.9|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|XX<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>867.5<span style='mso-spacerun:yes'>  
+</span>1.443<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-868.9<span style='mso-spacerun:yes'>   
+</span>68.0|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>   </span>-121.7<span style='mso-spacerun:yes'>  
+</span>-13.623<span style='mso-spacerun:yes'>   </span>135.3<span
+style='mso-spacerun:yes'>    </span>35.6|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SUM | 12824.8<span
+style='mso-spacerun:yes'>  </span>12182.5 642.497 -1721.0<span
+style='mso-spacerun:yes'>    </span>-0.2<span style='mso-spacerun:yes'>       
+</span>|<span style='mso-spacerun:yes'>  </span>4159.0<span
+style='mso-spacerun:yes'>   </span>2315.1<span style='mso-spacerun:yes'> 
+</span>1843.928<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>        </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Nodes that violated voltage limits<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN452 V[kV]=98.35
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN451 V[kV]=98.35
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN411 V[kV]=354.12
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN25 V[kV]=98.18
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN152 V[kV]=98.41
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN151 V[kV]=98.41
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVLASO5 V[kV]=98.53
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPROKU5 V[kV]=97.75
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPRESE5 V[kV]=94.64
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPIRO25 V[kV]=98.24
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPIRO15 V[kV]=97.77
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS2 12 V[kV]=355.51
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS2 11 V[kV]=355.51 V_upper[kV]=420.00
+V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS105 V[kV]=98.89
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK65 V[kV]=98.94
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK45 V[kV]=98.23
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK212 V[kV]=354.60
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK211 V[kV]=354.60
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK15 V[kV]=98.89
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLEBAN5 V[kV]=97.63
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JKURSU5 V[kV]=98.26
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JJAGO412 V[kV]=373.93 V_upper[kV]=420.00
+V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JJAGO411 V[kV]=373.93
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JHPIRO5 V[kV]=98.31
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JERIST5 V[kV]=96.79
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JDIMIT5 V[kV]=97.99
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBUJAN5 V[kV]=95.75
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBOR 21 V[kV]=379.72
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS155 V[kV]=98.56
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPEC3 1 V[kV]=359.92
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JKOSB 11 V[kV]=357.31
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Lines<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBOR2 52 JBOR1 51 1
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=896.93<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=124.57<span
+style='mso-spacerun:yes'>     </span>I21[A]=896.84<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=124.56<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS105 JNIS1351 1
+Imax[A]=360.00<span style='mso-spacerun:yes'>   </span>I12[A]=371.87<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=103.30<span
+style='mso-spacerun:yes'>     </span>I21[A]=371.74<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=103.26<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JINDJ251 JPAZOV5 1
+Imax[A]=250.00<span style='mso-spacerun:yes'>   </span>I12[A]=313.97<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=125.59<span
+style='mso-spacerun:yes'>     </span>I21[A]=313.91<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=125.56<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN21 JTENTA21 2
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=775.48<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.71<span
+style='mso-spacerun:yes'>     </span>I21[A]=775.48<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.71<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN22 JTENTA22 3
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=775.48<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.71<span
+style='mso-spacerun:yes'>     </span>I21[A]=775.48<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.71<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN21 JTENTA23 4
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=775.48<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.71<span
+style='mso-spacerun:yes'>     </span>I21[A]=775.48<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.71<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SOFIAZAPAD11 JNIS2 12 1
+Imax[A]=1888.00<span style='mso-spacerun:yes'>  </span>I12[A]=2723.06<span
+style='mso-spacerun:yes'>  </span>I_L12[%]=144.23<span
+style='mso-spacerun:yes'>     </span>I21[A]=2724.32<span
+style='mso-spacerun:yes'>  </span>I_L21[%]=144.30<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Transformers<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>-------- Power Flow Case 8780
+---------<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SYSTEM SWING:VAEC4011 | SWING AREA:BG
+| ACTIVE POWER:4003.9 MW<span style='mso-spacerun:yes'>   </span>REACTIVE
+POWER:1326.5 MVAr <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><span
+style='mso-spacerun:yes'>                             </span>S Y S T E M<span
+style='mso-spacerun:yes'>        </span>S U M M A R Y<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|AREA|<span
+style='mso-spacerun:yes'>               </span>ACTIVE POWER<span
+style='mso-spacerun:yes'>  </span>[MW]<span
+style='mso-spacerun:yes'>                </span>|<span
+style='mso-spacerun:yes'>       </span>REACTIVE POWER<span
+style='mso-spacerun:yes'>   </span>[MVAr]<span style='mso-spacerun:yes'>     
+</span><span style='mso-spacerun:yes'>       </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|<span style='mso-spacerun:yes'>   
+</span>|GENERATION<span style='mso-spacerun:yes'>  </span>LOAD<span
+style='mso-spacerun:yes'>   </span>LOSSES<span style='mso-spacerun:yes'>  
+</span>DESEXP EXPORT TRANZIT|GENERATION<span style='mso-spacerun:yes'> 
+</span>LOAD<span style='mso-spacerun:yes'>     </span>LOSSES<span
+style='mso-spacerun:yes'>  </span>EXPORT TRANZIT|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RS<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>5346.9<span
+style='mso-spacerun:yes'>   </span>6735.0 275.817 -1663.0 -1663.9<span
+style='mso-spacerun:yes'>  </span>1453.9|<span style='mso-spacerun:yes'> 
+</span>1818.1<span style='mso-spacerun:yes'>   </span>1156.0<span
+style='mso-spacerun:yes'>    </span>743.04<span style='mso-spacerun:yes'>  
+</span>-80.9<span style='mso-spacerun:yes'>   </span>578.2|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RO<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>520.0<span
+style='mso-spacerun:yes'>    </span>640.0 106.703<span
+style='mso-spacerun:yes'>     </span>ndf<span style='mso-spacerun:yes'> 
+</span>-226.7<span style='mso-spacerun:yes'>  </span>1057.4|<span
+style='mso-spacerun:yes'>    </span>42.7<span style='mso-spacerun:yes'>   
+</span>239.1<span style='mso-spacerun:yes'>   </span>584.606<span
+style='mso-spacerun:yes'>  </span>-781.0<span style='mso-spacerun:yes'>  
+</span>267.6|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HU<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>701.3<span
+style='mso-spacerun:yes'>    </span>671.5<span style='mso-spacerun:yes'>  
+</span>7.818<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>    </span>22.0<span style='mso-spacerun:yes'>  
+</span>325.1|<span style='mso-spacerun:yes'>    </span>-7.2<span
+style='mso-spacerun:yes'>    </span>379.7<span style='mso-spacerun:yes'> 
+</span>-534.935<span style='mso-spacerun:yes'>   </span>148.0<span
+style='mso-spacerun:yes'>    </span>71.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BG<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>4003.9<span
+style='mso-spacerun:yes'>    </span>180.7 124.452<span
+style='mso-spacerun:yes'>   </span>slack<span style='mso-spacerun:yes'> 
+</span>3698.8<span style='mso-spacerun:yes'>     </span>0.0|<span
+style='mso-spacerun:yes'>  </span>1326.5<span style='mso-spacerun:yes'>    
+</span>43.4<span style='mso-spacerun:yes'>   </span>915.634<span
+style='mso-spacerun:yes'>   </span>367.5<span style='mso-spacerun:yes'>    
+</span>0.0|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|MK<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>270.0<span style='mso-spacerun:yes'> 
+</span>19.273<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-289.3<span style='mso-spacerun:yes'>  
+</span>485.7|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>     </span>74.0<span style='mso-spacerun:yes'>   
+</span>94.301<span style='mso-spacerun:yes'>  </span>-168.3<span
+style='mso-spacerun:yes'>     </span>0.4|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HR<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>466.2<span style='mso-spacerun:yes'> 
+</span>22.766<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-489.0<span style='mso-spacerun:yes'>  
+</span>650.8|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>174.0<span style='mso-spacerun:yes'> 
+</span>-297.203<span style='mso-spacerun:yes'>   </span>123.2<span
+style='mso-spacerun:yes'>    </span>41.2|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SI<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>888.0<span
+style='mso-spacerun:yes'>    </span>595.2<span style='mso-spacerun:yes'> 
+</span>12.444<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>280.4<span style='mso-spacerun:yes'>  
+</span>528.3|<span style='mso-spacerun:yes'>   </span>143.1<span
+style='mso-spacerun:yes'>    </span>178.6<span style='mso-spacerun:yes'>  
+</span>-62.220<span style='mso-spacerun:yes'>    </span>26.7<span
+style='mso-spacerun:yes'>    </span>39.3|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BA<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>818.4<span
+style='mso-spacerun:yes'>    </span>418.4<span style='mso-spacerun:yes'>  
+</span>5.049<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>395.0<span style='mso-spacerun:yes'>  
+</span>182.7|<span style='mso-spacerun:yes'>   </span>322.6<span
+style='mso-spacerun:yes'>    </span>112.0<span style='mso-spacerun:yes'> 
+</span>-174.587<span style='mso-spacerun:yes'>   </span>385.2<span
+style='mso-spacerun:yes'>   </span>143.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|ME<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>460.3<span
+style='mso-spacerun:yes'>   </span>1280.0<span style='mso-spacerun:yes'> 
+</span>38.760<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-858.5<span style='mso-spacerun:yes'>   
+</span>42.4|<span style='mso-spacerun:yes'>   </span>206.3<span
+style='mso-spacerun:yes'>     </span>70.0<span style='mso-spacerun:yes'>  
+</span>292.341<span style='mso-spacerun:yes'>  </span>-156.1<span
+style='mso-spacerun:yes'>     </span>9.7|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|XX<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>867.5<span style='mso-spacerun:yes'>  
+</span>1.440<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-868.9<span style='mso-spacerun:yes'>   
+</span>68.0|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>   </span>-121.7<span style='mso-spacerun:yes'>  
+</span>-14.061<span style='mso-spacerun:yes'>   </span>135.7<span
+style='mso-spacerun:yes'>    </span>34.9|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SUM | 12738.8<span
+style='mso-spacerun:yes'>  </span>12124.5 614.520 -1663.0<span
+style='mso-spacerun:yes'>    </span>-0.2<span style='mso-spacerun:yes'>       
+</span>|<span style='mso-spacerun:yes'>  </span>3852.0<span
+style='mso-spacerun:yes'>   </span>2305.1<span style='mso-spacerun:yes'> 
+</span>1546.916<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>        </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Nodes that violated voltage limits<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN411 V[kV]=359.50
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPRESE5 V[kV]=96.25
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS2 12 V[kV]=360.45
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS2 11 V[kV]=360.45
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK212 V[kV]=359.78
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK211 V[kV]=359.78
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JJAGO412 V[kV]=377.30
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JJAGO411 V[kV]=377.30
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JERIST5 V[kV]=98.35
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBUJAN5 V[kV]=97.33
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPEC3 1 V[kV]=363.85
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JKOSB 11 V[kV]=361.64
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Lines<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBOR2 52 JBOR1 51 1
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=877.17<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=121.83<span
+style='mso-spacerun:yes'>     </span>I21[A]=877.05<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=121.81<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS105 JNIS1351 1
+Imax[A]=360.00<span style='mso-spacerun:yes'>   </span>I12[A]=363.11<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=100.86<span
+style='mso-spacerun:yes'>     </span>I21[A]=362.97<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=100.83<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JINDJ251 JPAZOV5 1
+Imax[A]=250.00<span style='mso-spacerun:yes'>   </span>I12[A]=311.66<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=124.66<span
+style='mso-spacerun:yes'>     </span>I21[A]=311.61<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=124.64<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN21 JTENTA21 2
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.62<span
+style='mso-spacerun:yes'>     </span>I21[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.62<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN22 JTENTA22 3
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.62<span
+style='mso-spacerun:yes'>     </span>I21[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.62<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN21 JTENTA23 4
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.62<span
+style='mso-spacerun:yes'>     </span>I21[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.62<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SOFIAZAPAD11 JNIS2 12 1
+Imax[A]=1888.00<span style='mso-spacerun:yes'>  </span>I12[A]=2644.49<span
+style='mso-spacerun:yes'>  </span>I_L12[%]=140.07<span
+style='mso-spacerun:yes'>     </span>I21[A]=2645.05<span
+style='mso-spacerun:yes'>  </span>I_L21[%]=140.10<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Transformers<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>-------- Power Flow Case 8516
+---------<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SYSTEM SWING:VAEC4011 | SWING AREA:BG
+| ACTIVE POWER:4003.9 MW<span style='mso-spacerun:yes'>   </span>REACTIVE
+POWER:1326.4 MVAr <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><span
+style='mso-spacerun:yes'>                             </span>S Y S T E M<span
+style='mso-spacerun:yes'>        </span>S U M M A R Y<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|AREA|<span
+style='mso-spacerun:yes'>               </span>ACTIVE POWER<span
+style='mso-spacerun:yes'>  </span>[MW]<span
+style='mso-spacerun:yes'>                </span>|<span
+style='mso-spacerun:yes'>       </span>REACTIVE POWER<span
+style='mso-spacerun:yes'>   </span>[MVAr]<span
+style='mso-spacerun:yes'>             </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|<span style='mso-spacerun:yes'>   
+</span>|GENERATION<span style='mso-spacerun:yes'>  </span>LOAD<span
+style='mso-spacerun:yes'>   </span>LOSSES<span style='mso-spacerun:yes'>  
+</span>DESEXP EXPORT TRANZIT|GENERATION<span style='mso-spacerun:yes'> 
+</span>LOAD<span style='mso-spacerun:yes'>     </span>LOSSES<span
+style='mso-spacerun:yes'>  </span>EXPORT TRANZIT|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RS<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>5347.0<span
+style='mso-spacerun:yes'>   </span>6735.0 275.793 -1663.0 -1663.8<span
+style='mso-spacerun:yes'>  </span>1453.9|<span style='mso-spacerun:yes'> 
+</span>1818.0<span style='mso-spacerun:yes'>   </span>1156.0<span
+style='mso-spacerun:yes'>   </span><span
+style='mso-spacerun:yes'> </span>742.93<span style='mso-spacerun:yes'>  
+</span>-80.9<span style='mso-spacerun:yes'>   </span>578.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RO<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>520.0<span
+style='mso-spacerun:yes'>    </span>640.0 106.687<span
+style='mso-spacerun:yes'>     </span>ndf<span style='mso-spacerun:yes'> 
+</span>-226.7<span style='mso-spacerun:yes'>  </span>1057.4|<span
+style='mso-spacerun:yes'>    </span>42.6<span style='mso-spacerun:yes'>   
+</span>239.1<span style='mso-spacerun:yes'>   </span>584.570<span
+style='mso-spacerun:yes'>  </span>-781.1<span style='mso-spacerun:yes'>  
+</span>267.6|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HU<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>701.3<span
+style='mso-spacerun:yes'>    </span>671.5<span style='mso-spacerun:yes'>  
+</span>7.815<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>    </span>22.0<span style='mso-spacerun:yes'>  
+</span>325.1|<span style='mso-spacerun:yes'>    </span>-7.2<span
+style='mso-spacerun:yes'>    </span>379.7<span style='mso-spacerun:yes'> 
+</span>-534.939<span style='mso-spacerun:yes'>   </span>148.0<span
+style='mso-spacerun:yes'>    </span>71.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BG<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>4003.9<span
+style='mso-spacerun:yes'>    </span>180.7 124.447<span
+style='mso-spacerun:yes'>   </span>slack<span style='mso-spacerun:yes'> 
+</span>3698.8<span style='mso-spacerun:yes'>     </span>0.0|<span
+style='mso-spacerun:yes'>  </span>1326.4<span style='mso-spacerun:yes'>    
+</span>43.4<span style='mso-spacerun:yes'>   </span>915.595<span
+style='mso-spacerun:yes'>   </span>367.4<span style='mso-spacerun:yes'>    
+</span>0.0|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|MK<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>270.0<span style='mso-spacerun:yes'> 
+</span>19.270<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-289.3<span style='mso-spacerun:yes'>  
+</span>485.7|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>     </span>74.0<span style='mso-spacerun:yes'>   
+</span>94.296<span style='mso-spacerun:yes'>  </span>-168.3<span
+style='mso-spacerun:yes'>     </span>0.4|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HR<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>466.2<span style='mso-spacerun:yes'> 
+</span>22.763<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-489.0<span style='mso-spacerun:yes'>  
+</span>650.8|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>174.0<span style='mso-spacerun:yes'> 
+</span>-297.214<span style='mso-spacerun:yes'>   </span>123.2<span
+style='mso-spacerun:yes'>    </span>41.2|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SI<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>888.0<span
+style='mso-spacerun:yes'>    </span>595.2<span style='mso-spacerun:yes'> 
+</span>12.445<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>280.4<span style='mso-spacerun:yes'>  
+</span>528.3|<span style='mso-spacerun:yes'>   </span>143.1<span
+style='mso-spacerun:yes'>    </span>178.6<span style='mso-spacerun:yes'>  
+</span>-62.222<span style='mso-spacerun:yes'>    </span>26.7<span
+style='mso-spacerun:yes'>    </span>39.3|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BA<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>818.4<span
+style='mso-spacerun:yes'>    </span>418.4<span style='mso-spacerun:yes'>  
+</span>5.047<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>395.0<span style='mso-spacerun:yes'>  
+</span>182.7|<span style='mso-spacerun:yes'>   </span>322.6<span
+style='mso-spacerun:yes'>    </span>112.0<span style='mso-spacerun:yes'> 
+</span>-174.592<span style='mso-spacerun:yes'>   </span>385.2<span
+style='mso-spacerun:yes'>   </span>143.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|ME<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>460.3<span
+style='mso-spacerun:yes'>   </span>1280.0<span style='mso-spacerun:yes'> 
+</span>38.760<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-858.5<span style='mso-spacerun:yes'>   
+</span>42.4|<span style='mso-spacerun:yes'>   </span>206.3<span
+style='mso-spacerun:yes'>     </span>70.0<span style='mso-spacerun:yes'>  
+</span>292.336<span style='mso-spacerun:yes'>  </span>-156.1<span
+style='mso-spacerun:yes'>     </span>9.7|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|XX<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>867.5<span style='mso-spacerun:yes'>  
+</span>1.435<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-868.9<span style='mso-spacerun:yes'>   
+</span>68.0|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>   </span>-121.7<span style='mso-spacerun:yes'>  
+</span>-14.062<span style='mso-spacerun:yes'>   </span>135.7<span
+style='mso-spacerun:yes'>    </span>34.9|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SUM | 12738.9<span
+style='mso-spacerun:yes'>  </span>12124.5 614.462 -1663.0<span
+style='mso-spacerun:yes'>    </span>-0.1<span style='mso-spacerun:yes'>       
+</span>|<span style='mso-spacerun:yes'>  </span>3851.8<span
+style='mso-spacerun:yes'>   </span>2305.1<span style='mso-spacerun:yes'> 
+</span>1546.703<span style='mso-spacerun:yes'>    </span>-0.0<span
+style='mso-spacerun:yes'>        </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Nodes that violated voltage limits<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JVRAN411 V[kV]=359.50
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPRESE5 V[kV]=96.25
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS2 12 V[kV]=360.45
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS2 11 V[kV]=360.45
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK212 V[kV]=359.78 V_upper[kV]=420.00
+V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JLESK211 V[kV]=359.78
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JJAGO412 V[kV]=377.30
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JJAGO411 V[kV]=377.30
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JERIST5 V[kV]=98.35
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBUJAN5 V[kV]=97.33
+V_upper[kV]=121.00 V_lower[kV]=99.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPEC3 1 V[kV]=363.85
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JKOSB 11 V[kV]=361.64
+V_upper[kV]=420.00 V_lower[kV]=380.00<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Lines<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBOR2 52 JBOR1 51 1
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=877.14<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=121.83<span
+style='mso-spacerun:yes'>     </span>I21[A]=877.03<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=121.81<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JNIS105 JNIS1351 1
+Imax[A]=360.00<span style='mso-spacerun:yes'>   </span>I12[A]=363.11<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=100.86<span
+style='mso-spacerun:yes'>     </span>I21[A]=362.96<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=100.82<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JINDJ251 JPAZOV5 1
+Imax[A]=250.00<span style='mso-spacerun:yes'>   </span>I12[A]=311.66<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=124.66<span
+style='mso-spacerun:yes'>     </span>I21[A]=311.61<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=124.64<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN21 JTENTA21 2
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.62<span
+style='mso-spacerun:yes'>     </span>I21[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.62<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN22 JTENTA22 3
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.62<span
+style='mso-spacerun:yes'>     </span>I21[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.62<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JOBREN21 JTENTA23 4
+Imax[A]=720.00<span style='mso-spacerun:yes'>   </span>I12[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=107.62<span
+style='mso-spacerun:yes'>     </span>I21[A]=774.90<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=107.62<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SOFIAZAPAD11 JNIS2 12 1
+Imax[A]=1888.00<span style='mso-spacerun:yes'>  </span>I12[A]=2644.45<span
+style='mso-spacerun:yes'>  </span>I_L12[%]=140.07<span
+style='mso-spacerun:yes'>     </span>I21[A]=2645.00<span
+style='mso-spacerun:yes'>  </span>I_L21[%]=140.10<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Transformers<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>-------- Power Flow Case 7237
+---------<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SYSTEM SWING:VAEC4011 | SWING AREA:BG
+| ACTIVE POWER:1980.1 MW<span style='mso-spacerun:yes'>   </span>REACTIVE
+POWER:-139.8 MVAr <o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><span
+style='mso-spacerun:yes'>                             </span>S Y S T E M<span
+style='mso-spacerun:yes'>        </span>S U M M A R Y<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|AREA|<span
+style='mso-spacerun:yes'>               </span>ACTIVE POWER<span
+style='mso-spacerun:yes'>  </span>[MW]<span
+style='mso-spacerun:yes'>                </span>|<span
+style='mso-spacerun:yes'>       </span>REACTIVE POWER<span
+style='mso-spacerun:yes'>   </span>[MVAr]<span
+style='mso-spacerun:yes'>             </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|<span style='mso-spacerun:yes'>   
+</span>|GENERATION<span style='mso-spacerun:yes'>  </span>LOAD<span
+style='mso-spacerun:yes'>   </span>LOSSES<span style='mso-spacerun:yes'>  
+</span>DESEXP EXPORT TRANZIT|GENERATION<span style='mso-spacerun:yes'> 
+</span>LOAD<span style='mso-spacerun:yes'>     </span>LOSSES<span
+style='mso-spacerun:yes'>  </span>EXPORT TRANZIT|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RS<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>6644.3<span
+style='mso-spacerun:yes'>   </span>6255.0 224.421<span
+style='mso-spacerun:yes'>   </span>165.0<span style='mso-spacerun:yes'>  
+</span>164.9<span style='mso-spacerun:yes'>  </span>1340.2|<span
+style='mso-spacerun:yes'>   </span>783.3<span style='mso-spacerun:yes'>   
+</span>978.3<span style='mso-spacerun:yes'>     </span>64.07<span
+style='mso-spacerun:yes'>  </span>-259.1<span style='mso-spacerun:yes'>    
+</span>4.6|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|RO<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>520.0<span
+style='mso-spacerun:yes'>    </span>640.0<span style='mso-spacerun:yes'> 
+</span>28.039<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-148.0<span style='mso-spacerun:yes'>  
+</span>403.7|<span style='mso-spacerun:yes'>  </span>-108.7<span
+style='mso-spacerun:yes'>    </span>239.1<span style='mso-spacerun:yes'> 
+</span>-169.973<span style='mso-spacerun:yes'>  </span>-177.8<span
+style='mso-spacerun:yes'>    </span>91.6|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HU<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>701.3<span
+style='mso-spacerun:yes'>    </span>671.5<span style='mso-spacerun:yes'>  
+</span>8.571<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>    </span>21.2<span style='mso-spacerun:yes'>  
+</span>341.5|<span style='mso-spacerun:yes'>   </span>-63.6<span
+style='mso-spacerun:yes'>    </span>379.7<span style='mso-spacerun:yes'> 
+</span>-529.109<span style='mso-spacerun:yes'>    </span>85.8<span
+style='mso-spacerun:yes'>    </span>11.3|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BG<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>  </span>1980.1<span
+style='mso-spacerun:yes'>    </span>180.7<span style='mso-spacerun:yes'> 
+</span>26.940<span style='mso-spacerun:yes'>   </span>slack<span
+style='mso-spacerun:yes'>  </span>1772.4<span style='mso-spacerun:yes'>    
+</span>0.0|<span style='mso-spacerun:yes'>  </span>-139.8<span
+style='mso-spacerun:yes'>     </span>43.4<span style='mso-spacerun:yes'> 
+</span>-161.127<span style='mso-spacerun:yes'>   </span>-22.1<span
+style='mso-spacerun:yes'>     </span>0.0|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|MK<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>270.0<span style='mso-spacerun:yes'>  
+</span>6.288<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-276.3<span style='mso-spacerun:yes'>   
+</span>77.9|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>     </span>74.0<span style='mso-spacerun:yes'>  
+</span>-55.433<span style='mso-spacerun:yes'>   </span>-18.6<span
+style='mso-spacerun:yes'>     </span>9.2|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|HR<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>466.2<span style='mso-spacerun:yes'> 
+</span>21.763<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-488.0<span style='mso-spacerun:yes'>  
+</span>574.4|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>174.0<span style='mso-spacerun:yes'> 
+</span>-307.934<span style='mso-spacerun:yes'>   </span>133.9<span
+style='mso-spacerun:yes'>    </span>29.4|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SI<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>888.0<span
+style='mso-spacerun:yes'>    </span>595.2<span style='mso-spacerun:yes'> 
+</span>12.438<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>280.4<span style='mso-spacerun:yes'>  
+</span>528.3|<span style='mso-spacerun:yes'>   </span>141.5<span
+style='mso-spacerun:yes'>    </span>178.6<span style='mso-spacerun:yes'>  
+</span>-62.263<span style='mso-spacerun:yes'>    </span>25.2<span
+style='mso-spacerun:yes'>    </span>37.9|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|BA<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>818.4<span
+style='mso-spacerun:yes'>    </span>418.4<span style='mso-spacerun:yes'>  
+</span>3.750<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>   </span>396.2<span style='mso-spacerun:yes'>  
+</span>178.7|<span style='mso-spacerun:yes'>   </span>197.2<span
+style='mso-spacerun:yes'>    </span>112.0<span style='mso-spacerun:yes'> 
+</span>-189.438<span style='mso-spacerun:yes'>   </span>274.6<span
+style='mso-spacerun:yes'>    </span>56.1|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|ME<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>   </span>460.3<span
+style='mso-spacerun:yes'>   </span>1280.0<span style='mso-spacerun:yes'> 
+</span>34.455<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-854.2<span style='mso-spacerun:yes'>   
+</span>86.3|<span style='mso-spacerun:yes'>   </span>106.6<span
+style='mso-spacerun:yes'>     </span>70.0<span style='mso-spacerun:yes'>  
+</span>218.521<span style='mso-spacerun:yes'>  </span>-181.9<span
+style='mso-spacerun:yes'>    </span>31.0|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|XX<span style='mso-spacerun:yes'> 
+</span>|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>    </span>867.5<span style='mso-spacerun:yes'>  
+</span>1.410<span style='mso-spacerun:yes'>     </span>ndf<span
+style='mso-spacerun:yes'>  </span>-868.9<span style='mso-spacerun:yes'>   
+</span>68.0|<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>   </span>-121.7<span style='mso-spacerun:yes'>  
+</span>-18.391<span style='mso-spacerun:yes'>   </span>140.1<span
+style='mso-spacerun:yes'>    </span>34.9|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>|SUM | 12012.3<span
+style='mso-spacerun:yes'>  </span>11644.5 368.076<span
+style='mso-spacerun:yes'>   </span>165.0<span style='mso-spacerun:yes'>   
+</span>-0.2<span style='mso-spacerun:yes'>        </span>|<span
+style='mso-spacerun:yes'>   </span>916.4<span style='mso-spacerun:yes'>  
+</span>2127.4 -1211.074<span style='mso-spacerun:yes'>     </span>0.0<span
+style='mso-spacerun:yes'>        </span>|<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>+--------------------------------------------------------------------------------------------------+<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Nodes that violated voltage limits<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Lines<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JPANC251 JPANC152 2
+Imax[A]=585.00<span style='mso-spacerun:yes'>   </span>I12[A]=604.18<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=103.28<span
+style='mso-spacerun:yes'>     </span>I21[A]=604.04<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=103.26<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBGD3 52 JPANC152 1
+Imax[A]=585.00<span style='mso-spacerun:yes'>   </span>I12[A]=600.81<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=102.70<span
+style='mso-spacerun:yes'>     </span>I21[A]=601.72<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=102.86<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBGD335 JPANC151 1
+Imax[A]=585.00<span style='mso-spacerun:yes'>   </span>I12[A]=602.53<span
+style='mso-spacerun:yes'>   </span>I_L12[%]=103.00<span
+style='mso-spacerun:yes'>     </span>I21[A]=602.99<span
+style='mso-spacerun:yes'>   </span>I_L21[%]=103.07<span
+style='mso-spacerun:yes'>  </span><span style='mso-spacerun:yes'>  </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JRHBBA21 JBBAST21 1
+Imax[A]=1233.00<span style='mso-spacerun:yes'>  </span>I12[A]=1683.70<span
+style='mso-spacerun:yes'>  </span>I_L12[%]=136.55<span
+style='mso-spacerun:yes'>     </span>I21[A]=1683.33<span
+style='mso-spacerun:yes'>  </span>I_L21[%]=136.52<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JRHBBA22 JBBAST22 2
+Imax[A]=1233.00<span style='mso-spacerun:yes'>  </span>I12[A]=1681.87<span
+style='mso-spacerun:yes'>  </span>I_L12[%]=136.40<span
+style='mso-spacerun:yes'>     </span>I21[A]=1681.51<span
+style='mso-spacerun:yes'>  </span>I_L21[%]=136.38<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>JBGD2011 JBGD2012 2 Imax[A]=1500.00<span
+style='mso-spacerun:yes'>  </span>I12[A]=1611.54<span
+style='mso-spacerun:yes'>  </span>I_L12[%]=107.44<span
+style='mso-spacerun:yes'>     </span>I21[A]=1611.54<span
+style='mso-spacerun:yes'>  </span>I_L21[%]=107.44<span
+style='mso-spacerun:yes'>    </span><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>Overloaded Transformers<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+
+<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
+style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
+mso-fareast-theme-font:minor-fareast'><o:p>&nbsp;</o:p></span></p>
+
+</div>
+
+</body>
+
+</html>
