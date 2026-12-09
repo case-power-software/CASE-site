@@ -546,75 +546,16 @@ EnergyPLAN output file, is distributed equally to these six units.</p>
 <p>There are 8784 scenarios, each for every hour in a year of 366 days. Data for each scenario, i.e. hour, are given in corresponding row. There are 14 columns in
 the table:</p>
 
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Run</b> - this logical flag determines if load flow calculation for particular scenario is carried out.</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Hour</b> - number of an hour in a year.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I&nbsp;&nbsp;&nbsp;&nbsp;<b>Run</b> - this logical flag determines if load flow calculation for particular scenario is carried out.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II&nbsp;&nbsp;&nbsp;<b>Hour</b> - number of an hour in a year.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III&nbsp;&nbsp;<b>Demand [MW]</b> - Total electricity load excluding cooling and electric boilers. It should be underlined that sum of total electricity load, cooling and electric boilers loads is distributed on all loads in the first area proportionally to their initial values.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV&nbsp;&nbsp;&nbsp;<b>Cooling Demand [MW]</b> - Total electricity cooling load discussed previously.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V&nbsp;&nbsp;&nbsp;&nbsp;<b>HPP-RoR [MW]</b> - Production in all run-of-river HPPs.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VI&nbsp;&nbsp;&nbsp;<b>WPP [MW]</b> - Production in all <b>w</b>ind <b>p</b>ower <b>p</b>lants (WPP).</p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>II<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Hour </span></b><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
-minor-fareast'>– number of an hour in a year.<o:p></o:p></span></p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>III<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Demand [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Total electricity load excluding
-cooling and electric boilers. It should be underlined that sum of total electricity
-load, cooling and electric boilers loads is distributed on all loads in the
-first area proportionally to their initial values.<o:p></o:p></span></p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>IV<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Cooling Demand [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Total electricity cooling load
-discussed previously.<o:p></o:p></span></p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>V<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>HPP</span></b><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
-minor-fareast'>-<b style='mso-bidi-font-weight:normal'>RoR [MW]</b> –
-Production in all run of river HPPs.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>VI<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>WPP [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Production in all <b style='mso-bidi-font-weight:
-normal'>w</b>ind <b style='mso-bidi-font-weight:normal'>p</b>ower <b
-style='mso-bidi-font-weight:normal'>p</b>lants (WPP).<o:p></o:p></span></p>
 
 <p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
 3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
