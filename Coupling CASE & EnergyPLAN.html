@@ -76,14 +76,12 @@ h1
 
 <h1>Coupling CASE and EnergyPLAN</h1>
 
-<p><span style='font-family:"Calibri",sans-serif;font-size: 1.2rem'>April, 2024 • 20 minutes to read</span></p>
+<p><span style='font-family:"Calibri",sans-serif;font-size: 1.2rem'>April, 2024 - 20 minutes to read</span></p>
 <p>&nbsp;</p>
 
-<p>EnergyPLAN is a software which is used to model and analyze power systems. This software
-simulates power system quantities of interest on hourly level for the needs of
-calculating energy balances, gas emissions and costs on annual basis. EnergyPLAN analyses comprise energy production and consumption in the sectors of electricity, heating, and traffic; carbon-dioxide emissions; and updated annual costs with investment and exploitation characteristics. More details about EnergyPLAN could be found at </span><a href="http://www.energyplan.eu">www.energyplan.eu</a>. However, EnergyPLAN does consider power grid. That is the reason why special module of CASE has been developed in order to read EnergyPLAN output and perform load flow calculations taking into account power system as whole.</p>
+<p>EnergyPLAN is a software which is used to model and analyze power systems. This software simulates power system quantities of interest on hourly level for the needs of calculating energy balances, gas emissions and costs on annual basis. EnergyPLAN analyses comprise energy production and consumption in the sectors of electricity, heating, and traffic; carbon-dioxide emissions; and updated annual costs with investment and exploitation characteristics. More details about EnergyPLAN could be found at </span><a href="http://www.energyplan.eu">www.energyplan.eu</a>. However, EnergyPLAN does consider power grid. That is the reason why special module of CASE has been developed in order to read EnergyPLAN output and perform load flow calculations taking into account power system as whole.</p>
 
-<p>Power system simulation model is created in CASE. <u>A limitation concerning coupling with EnergyPLAN, at current CASE version, is that the area in which production and consumption are adjusted according to EnergyPLAN output should be the first area in the simulation model</u>. Example is shown in the figure below. Area “RS”, in which electricity consumption and production are adjusted in accordance with EnergyPLAN output, is number 1. In addition, area swing generator is defined for this area since area balance is also input data from EnergyPLAN. Production of area swing generator is adjusted during load flow calculation in order to achieve specified area balance which is input data for CASE exported
+<p>Power system simulation model is created in CASE. <u>A limitation concerning coupling with EnergyPLAN, at current CASE version, is that the area in which production and consumption are adjusted according to EnergyPLAN output should be the first area in the simulation model</u>. Example is shown in the figure below. Area "RS", in which electricity consumption and production are adjusted in accordance with EnergyPLAN output, is number 1. In addition, area swing generator is defined for this area since area balance is also input data from EnergyPLAN. Production of area swing generator is adjusted during load flow calculation in order to achieve specified area balance which is input data for CASE exported
 from EnergyPLAN.</p>
 
 <p class=pc><img border=0 width=525 height=470 src="Coupling CASE & EnergyPLAN_files/image001.jpg"></p>
@@ -94,76 +92,21 @@ from EnergyPLAN.</p>
 
 <p style='margin-top:0cm;margin-right:0cm;margin-bottom:
 3.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>1.&nbsp;Loading power system simulation model</b>
-– Power simulation model is loaded in CASE. In this particular case a model “20221206_1930_FO2-RS+RO+BG+HU+HR+ME+MK-22.03.2023.zip” that contains seven areas (RS-Serbia, RO-Romania, BG-Bulgaria, HU-Hungary, HR-Croatia, ME-Montenegro, and MK-North Macedonia) is loaded into CASE;</p>
+– Power simulation model is loaded in CASE. In this particular case a model "20221206_1930_FO2-RS+RO+BG+HU+HR+ME+MK-22.03.2023.zip" that contains seven areas (RS-Serbia, RO-Romania, BG-Bulgaria, HU-Hungary, HR-Croatia, ME-Montenegro, and MK-North Macedonia) is loaded into CASE;</p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
-l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
-style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>2.<span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
-style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
-11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>Launching EnergyPLAN
-module</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
-line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
-This is done by clicking button <b style='mso-bidi-font-weight:normal'>EnergyPLAN</b>
-in the ribbon tab <b style='mso-bidi-font-weight:normal'>Planning</b> as shown
-in the next figure.<o:p></o:p></span></p>
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>2. Launching EnergyPLAN module</b> – This is done by clicking button <b>EnergyPLAN</b> in the ribbon tab <b>Planning</b> as shown in the next figure.</p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.2pt;text-align:justify'><span style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape
- id="Picture_x0020_2" o:spid="_x0000_i1030" type="#_x0000_t75" style='width:824.25pt;
- height:205.5pt;visibility:visible;mso-wrap-style:square'>
- <v:imagedata src="Coupling CASE & EnergyPLAN_files/image004.jpg"
-  o:title=""/>
-</v:shape><![endif]--><![if !vml]><img border=0 width=1099 height=274
-src="Coupling CASE & EnergyPLAN_files/image004.jpg" v:shapes="Picture_x0020_2"><![endif]></span><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+<p class=pc><img border=0 width=1099 height=274 src="Coupling CASE & EnergyPLAN_files/image004.jpg"></p>
 
-<p class=MsoNormal style='margin-left:216.0pt;text-indent:36.0pt'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;2. Launching EnergyPLAN module.<o:p></o:p></span></p>
+<p class=pc><b>Fig.&nbsp;2. Launching EnergyPLAN module.</b></p>
 
-<p class=MsoNormal style='text-align:justify;text-indent:16.8pt'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Layout of CASE EnergyPLAN module is given
-in the next figure.<o:p></o:p></span></p>
+<p>Layout of CASE EnergyPLAN module is given in the next figure.</p>
 
-<p class=MsoNormal style='text-align:justify;text-indent:16.8pt'><span
-style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape id="Picture_x0020_3"
- o:spid="_x0000_i1029" type="#_x0000_t75" style='width:706.5pt;height:471.75pt;
- visibility:visible;mso-wrap-style:square'>
- <v:imagedata src="Coupling CASE & EnergyPLAN_files/image006.jpg"
-  o:title=""/>
-</v:shape><![endif]--><![if !vml]><img border=0 width=942 height=629
-src="Coupling CASE & EnergyPLAN_files/image006.jpg" v:shapes="Picture_x0020_3"><![endif]></span><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+<p class=pc><img border=0 width=942 height=629 src="Coupling CASE & EnergyPLAN_files/image006.jpg"></p>
 
-<p class=MsoNormal style='margin-left:216.0pt;text-indent:36.0pt'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;3. EnergyPLAN module.<o:p></o:p></span></p>
+<p class=pc><b>Fig.&nbsp;3. EnergyPLAN module.</b></p>
 
-<p class=MsoNormal style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;
-margin-left:15.3pt;text-align:justify;text-indent:1.4pt'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>As shown in the previous figure, there
-are two tables:<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:52.7pt;text-align:justify;text-indent:-17.85pt;mso-list:l2 level1 lfo2'><![if !supportLists]><span
-style='font-family:Symbol;mso-fareast-font-family:Symbol;mso-bidi-font-family:
-Symbol'><span style='mso-list:Ignore'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>upper
-one contains generators of various types (hydro, coal fired, gas fired,
-nuclear, wind…) the electricity production from EnergyPLAN output is
-distributed on. This table is loaded from one textual file which contains
-generators’ names and distribution factors. The file is shown below. <o:p></o:p></span></p>
+<p>As shown in the previous figure, there are two tables. The upper one contains generators of various types (hydro, coal fired, gas fired, nuclear, wind, etc.) the electricity production from EnergyPLAN output is distributed on. This table is loaded from one textual file which contains generators’ names and distribution factors. The file is shown below.</p>
 
 <p class=MsoListParagraphCxSpMiddle style='margin-top:0cm;margin-right:0cm;
 margin-bottom:3.0pt;margin-left:52.7pt;mso-add-space:auto;text-align:justify'><span
@@ -584,59 +527,16 @@ color:#0070C0'>JSNEGO1, 0.1<o:p></o:p></span></p>
 line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
 mso-fareast-theme-font:minor-fareast;color:#0070C0'>JVSOLA5, 0.05<o:p></o:p></span></p>
 
-<p class=MsoNormal style='margin-left:16.8pt;text-align:justify'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>User can open and edit this file in any
-text editor, such as Notepad, WordPad, Notepad++, etc.<o:p></o:p></span></p>
+<p>User can open and edit this file in any text editor, such as Notepad, WordPad, Notepad++, etc.</p>
 
-<p class=MsoNormal style='margin-left:16.8pt;text-align:justify'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Generators are classified in groups
-according to their types. For instance, the first group is group gas-fired <b
-style='mso-bidi-font-weight:normal'>t</b>hermal <b style='mso-bidi-font-weight:
-normal'>p</b>ower <b style='mso-bidi-font-weight:normal'>p</b>lants (TPP). It
-contains six generators with equal distribution power factors 0.1666. This
-means that total electricity production of gas-fired TPPs, which is defined in
-EnergyPLAN output file, is distributed equally to these six units.<o:p></o:p></span></p>
+<p>The Generators are classified in groups according to their types. For instance, the first group is group gas-fired <b>t</b>hermal <b>>p</b>ower <b>p</b>lants (TPP). It contains six generators with equal distribution power factors 0.1666. This means that total electricity production of gas-fired TPPs, which is defined in
+EnergyPLAN output file, is distributed equally to these six units.</p>
 
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
-l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
-style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>3.<span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
-style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
-11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>Loading list of
-generators</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
-line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
-Selection of a list of generators is done by clicking button <b
-style='mso-bidi-font-weight:normal'>Load Generating Units List</b></span><span
-lang=SR-CYRL-RS style='font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast;mso-ansi-language:SR-CYRL-RS'>.
-</span><span lang=SR-LATN-RS style='font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast;mso-ansi-language:SR-LATN-RS'>Windows
-open </span><span style='font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>file dialog appears in
-which user selects textual file for loading. Next figure shows first tab with
-run of river HPPs loaded. There are seven tabs, one for each type of generator.<o:p></o:p></span></p>
+<p><b>3.&nbsp;&nbsp;Loading list of generators</b> – Selection of a list of generators is done by clicking button <b>Load Generating Units List</b>. The open file dialog appears in which user selects textual file for loading. The next figure shows the first tab with run of river HPPs loaded. There are seven tabs, one for each type of generator.</p>
 
-<p class=MsoNormal style='text-align:justify;text-indent:16.8pt'><span
-style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape id="Picture_x0020_4"
- o:spid="_x0000_i1028" type="#_x0000_t75" style='width:783pt;height:519.75pt;
- visibility:visible;mso-wrap-style:square'>
- <v:imagedata src="Coupling CASE & EnergyPLAN_files/image008.jpg"
-  o:title=""/>
-</v:shape><![endif]--><![if !vml]><img border=0 width=1044 height=693
-src="Coupling CASE & EnergyPLAN_files/image008.jpg" v:shapes="Picture_x0020_4"><![endif]></span><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
+<p class=pc><img border=0 width=1044 height=693 src="Coupling CASE & EnergyPLAN_files/image008.jpg"></p>
 
-<p class=MsoNormal style='margin-left:252.0pt;text-indent:36.0pt'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;4. List of generators loaded.<o:p></o:p></span></p>
+<p class=pc><b>Fig.&nbsp;4. List of generators loaded.</b></p>
 
 <p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
 3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
