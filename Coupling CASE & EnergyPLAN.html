@@ -531,13 +531,15 @@ mso-fareast-theme-font:minor-fareast;color:#0070C0'>JVSOLA5, 0.05<o:p></o:p></sp
 <p>The Generators are classified in groups according to their types. For instance, the first group is group gas-fired <b>t</b>hermal <b>p</b>ower <b>p</b>lants (TPP). It contains six generators with equal distribution power factors 0.1666. This means that total electricity production of gas-fired TPPs, which is defined in
 EnergyPLAN output file, is distributed equally to these six units.</p>
 
-<p><b>3.&nbsp;&nbsp;Loading list of generators</b> - Selection of a list of generators is done by clicking button <b>Load Generating Units List</b>. The open file dialog appears in which user selects textual file for loading. The next figure shows the first tab with run of river HPPs loaded. There are seven tabs, one for each type of generator.</p>
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>3.&nbsp;&nbsp;Loading list of generators</b> - Selection of a list of generators is done by clicking button <b>Load Generating Units List</b>. The open file dialog appears in which user selects textual file for loading. The next figure shows the first tab with run of river HPPs loaded. There are seven tabs, one for each type of generator.</p>
 
 <p class=pc><img border=0 width=1044 height=693 src="Coupling CASE & EnergyPLAN_files/image008.jpg"></p>
 
 <p class=pc><b>Fig.&nbsp;4. List of generators loaded.</b></p>
 
-<p><b>4.&nbsp;&nbsp; >Loading EnergyPLAN output file</b> - Selection of the EnergyPLAN output file is done by clicking the button <b>Load EnergyPLAN Results</b>. The user selects the EnergyPLAN output file in the open file dialog window. The next figure shows data imported from EnergyPLAN output file and listed in lower table.</p>
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>4.&nbsp;&nbsp; Loading EnergyPLAN output file</b> - Selection of the EnergyPLAN output file is done by clicking the button <b>Load EnergyPLAN Results</b>. The user selects the EnergyPLAN output file in the open file dialog window. The next figure shows data imported from EnergyPLAN output file and listed in lower table.</p>
 
 <p class=pc><img border=0 width=1046 height=693 src="Coupling CASE & EnergyPLAN_files/image010.jpg"></p>
 
@@ -546,300 +548,104 @@ EnergyPLAN output file, is distributed equally to these six units.</p>
 <p>There are 8784 scenarios, each for every hour in a year of 366 days. Data for each scenario, i.e. hour, are given in corresponding row. There are 14 columns in
 the table:</p>
 
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I&nbsp;&nbsp;&nbsp;&nbsp;<b>Run</b> - this logical flag determines if load flow calculation for particular scenario is carried out.</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;II&nbsp;&nbsp;&nbsp;<b>Hour</b> - number of an hour in a year.</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;III&nbsp;&nbsp;<b>Demand [MW]</b> - Total electricity load excluding cooling and electric boilers. It should be underlined that sum of total electricity load, cooling and electric boilers loads is distributed on all loads in the first area proportionally to their initial values.</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IV&nbsp;&nbsp;&nbsp;<b>Cooling Demand [MW]</b> - Total electricity cooling load discussed previously.</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;V&nbsp;&nbsp;&nbsp;&nbsp;<b>HPP-RoR [MW]</b> - Production in all run-of-river HPPs.</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;VI&nbsp;&nbsp;&nbsp;<b>WPP [MW]</b> - Production in all <b>w</b>ind <b>p</b>ower <b>p</b>lants (WPP).</p>
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>I&nbsp;&nbsp;&nbsp;&nbsp;<b>Run</b> - this logical flag determines if load flow calculation for particular scenario is carried out.</p>
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>II&nbsp;&nbsp;&nbsp;<b>Hour</b> - number of an hour in a year.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>III&nbsp;&nbsp;<b>Demand [MW]</b> - Total electricity load excluding cooling and electric boilers. It should be underlined that sum of total electricity load, cooling and electric boilers loads is distributed on all loads in the first area proportionally to their initial values.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>IV&nbsp;&nbsp;&nbsp;<b>Cooling Demand [MW]</b> - Total electricity cooling load discussed previously.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>V&nbsp;&nbsp;&nbsp;&nbsp;<b>HPP-RoR [MW]</b> - Production in all run-of-river HPPs.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>VI&nbsp;&nbsp;&nbsp;<b>WPP [MW]</b> - Production in all <b>w</b>ind <b>p</b>ower <b>p</b>lants (WPP).</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>VII&nbsp;&nbsp;&nbsp;<b>SPP [MW]</b> - Production in all <b>s</b>olar <b>p</b>ower <b>p</b>lants (SPP).</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>VIII&nbsp;&nbsp;<b>TPP-Coal [MW]</b> - Production in all coal-fired TPPs.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>IX&nbsp;&nbsp;&nbsp;<b>TPP-Gas [MW]</b> – Production in all gas-fired TPPs.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>X&nbsp;&nbsp;&nbsp;&nbsp;<b>RHPP-Load [MW]</b> – Consumption of all reversible HPPs.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>XI&nbsp;&nbsp;&nbsp;<b>RHPP-Gen [MW]</b> - Production (generation) of all reversible HPPs.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>XII&nbsp;&nbsp;&nbsp;<b>HH EB [MW]</b> - Electric boilers demand discussed previously under III.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>XIII&nbsp;&nbsp;<b>Import [MW]</b> - Import of the first area in MW.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>XIV&nbsp;&nbsp;&nbsp;<b>Export [MW]</b> - Export of the first area in MW.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:28.95pt;text-align:justify;text-indent:-23.65pt'>XV&nbsp;&nbsp;&nbsp;<b>CEEP [MW]</b> - Critical exportable excess electricity production. This parameter is not considered in the current version.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>5.&nbsp;&nbsp; Running scenarios</b> - Carrying out load flow calculation for all scenarios whose flag "Run" is TRUE is done by clicking button <b>Run</b>. CASE creates separate thread in which load flow calculations are executed and changes title of the button <b>Run</b> into <b >Stop</b>.</p>
+
+<p class=pc><img border=0 width=1081 height=723 src="Coupling CASE & EnergyPLAN_files/image012.jpg"></p>
+
+<p class=pc><b>Fig.&nbsp;6. Running calculations for the scenarios.</b></p>
+
+<p>User can stop calculation thread by clicking button <b>Stop</b>.</p>
+
+<p>Child window "Converge and Results" contains information about load flow calculation convergence for every scenario (hour) as shown in the figure below. In the particular example shown in the figure it could be seen that power flow case number 879, which corresponds to row number 879 in lower table in the previous figure, diverged. In case of divergence, CASE automatically creates power system simulation model for that particular case in binary format. The name of the model, in this particular case, is "Power Flow Case 879 - Diverged.cpsm". That simulation model is saved in the folder where initial simulation model is saved. So, user has possibility to open this simulation model afterwards and
+analyze cause(s) of divergence. In the next figure can also be seen that power flow case number 880 converged with "Maximum number of outer loop iterations met". This means that maximum number of outer loop iterations, which are specified by user for backward-looking algorithm, is reached. More details about backward-looking algorithm could be found at <a
+href="Backward_Looking_Algorithm.htm">Backward-Looking Algorithm</a></p>
+
+<p class=pc><img border=0 width=1048 height=453 src="Coupling CASE & EnergyPLAN_files/image013.jpg"></p>
+
+<p class=pc><b>Fig.&nbsp;7. Convergence of every power flow case.</b></p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:22.95pt;text-align:justify;text-indent:-24.65pt'><b>6. Viewing results of calculation</b> - The user can view calculation results in "Convergence and Results" window by clicking button <b>Print Scenarios Report in Output Window</b>. Scenarios can be sorted in three ways:</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'>1)&nbsp;&nbsp;&nbsp;Table Sorting – this is exactly in the same way as scenarios appear in the table.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'>2)&nbsp;&nbsp;&nbsp;Most Overloaded Branch – scenarios are sorted in descending order starting from the one in which appears the highest load of a particular branch (line or transformer).</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:
+3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'>3)&nbsp;&nbsp;&nbsp;Active Power Losses - scenarios are sorted in descending order starting from the one in which appears the highest losses of active power.</p>
+
+<p style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:14.2pt;text-align:justify'>In the text that follows first scenarios are sorted in accordance to the second option: Most Overloaded Branch. First four scenarios are listed because entire report contains 8784 scenarios and is textually very large. As can be seen, the highest overload occurs in scenario number 8778 in which 110&nbsp;kV line JBOR2 52 JBOR1 51 1 is loaded around 125.6%, i.e. overloaded 25.6%. Next two are scenarios number 8780 and 8516 in which the same line is loaded around 121.8%. The fourth one is scenario number 7237 in which line JPANC251 JPANC152 2 is loaded around 103.3%.</p>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 
+<p style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>-------- Power Flow Case 8778 ---------</span></p>
 
+<p style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>SYSTEM SWING:VAEC4011 | SWING AREA:BG| ACTIVE POWER:4077.1 MW   REACTIVE POWER:1462.6 MVAr </p>
 
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>VII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>SPP [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Production in all <b style='mso-bidi-font-weight:
-normal'>s</b>olar <b style='mso-bidi-font-weight:normal'>p</b>ower <b
-style='mso-bidi-font-weight:normal'>p</b>lants (SPP).<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>VIII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>TPP-Coal [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Production in all coal-fired TPPs.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>IX<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>TPP-Gas [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Production in all gas-fired TPPs.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>X<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>RHPP-Load [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Consumption of all reversible HPPs.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>XI<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>RHPP-Gen [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Production (generation) of all
-reversible HPPs.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>XII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>HH EB [MW]</span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'> – Electric boilers demand discussed
-previously under III.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>XIII<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Import [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Import of the first area in MW.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>XIV<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>Export [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Export of the first area in MW.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:49.65pt;text-align:justify;text-indent:-49.65pt;mso-text-indent-alt:
--14.4pt;mso-list:l1 level1 lfo3'><![if !supportLists]><span style='font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'><span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span>XV<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><b style='mso-bidi-font-weight:normal'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>CEEP [MW] </span></b><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'>– Critical exportable excess electricity
-production. This parameter is not considered in the current version.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
-l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
-style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>5.<span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
-style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
-11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>Running scenarios</span></b><span
-style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
-"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
-minor-fareast'> </span><span style='font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>– Carrying out load
-flow calculation for all scenarios whose flag “Run” is TRUE is done by clicking
-button <b style='mso-bidi-font-weight:normal'>Run</b>. CASE creates separate
-thread in which load flow calculations are executed and changes title of the
-button <b style='mso-bidi-font-weight:normal'>Run</b> into <b style='mso-bidi-font-weight:
-normal'>Stop</b>.<o:p></o:p></span></p>
-
-<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
-style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape id="Picture_x0020_8"
- o:spid="_x0000_i1026" type="#_x0000_t75" style='width:810.75pt;height:542.25pt;
- visibility:visible;mso-wrap-style:square'>
- <v:imagedata src="Coupling CASE & EnergyPLAN_files/image012.jpg"
-  o:title=""/>
-</v:shape><![endif]--><![if !vml]><img border=0 width=1081 height=723
-src="Coupling CASE & EnergyPLAN_files/image012.jpg" v:shapes="Picture_x0020_8"><![endif]></span><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
-
-<p class=MsoNormal style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;
-margin-left:216.0pt;text-indent:36.0pt'><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;6.
-Running calculations for the scenarios.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>User
-can stop calculation thread by clicking button <b style='mso-bidi-font-weight:
-normal'>Stop</b>. <o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Child
-window “Converge and Results” contains information about load flow calculation
-convergence for every scenario (hour) as shown in the figure below. In the
-particular example shown in the figure it could be seen that power flow case
-number 879, which corresponds to row number 879 in lower table in the previous
-figure, diverged. In case of divergence, CASE automatically creates power
-system simulation model for that particular case in binary format. The name of
-the model, in this particular case, is “Power Flow Case 879 - Diverged.cpsm”. That
-simulation model is saved in the folder where initial simulation model is
-saved. So, user has possibility to open this simulation model afterwards and
-analyze cause(s) of divergence. In the next figure can also bee seen that power
-flow case number 880 converged with “Maximum number of outer loop iterations
-met”. This means that maximum number of outer loop iterations, which are
-specified by user for backward-looking algorithm, is reached. More details
-about backward-looking algorithm could be found at </span><a
-href="Backward_Looking_Algorithm.htm"><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Backward-Looking
-Algorithm</span></a><span style='font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.2pt;text-align:justify'><span style='mso-no-proof:yes'><!--[if gte vml 1]><v:shape
- id="Picture_x0020_9" o:spid="_x0000_i1025" type="#_x0000_t75" style='width:786pt;
- height:339.75pt;visibility:visible;mso-wrap-style:square'>
- <v:imagedata src="Coupling CASE & EnergyPLAN_files/image013.jpg"
-  o:title=""/>
-</v:shape><![endif]--><![if !vml]><img border=0 width=1048 height=453
-src="Coupling CASE & EnergyPLAN_files/image013.jpg" v:shapes="Picture_x0020_9"><![endif]></span><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p></o:p></span></p>
-
-<p class=MsoNormal style='margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;
-margin-left:216.0pt;text-indent:36.0pt'><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Fig.&nbsp;7.
-Convergence of every power flow case.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.75pt;text-align:justify;text-indent:-14.75pt;mso-list:
-l0 level1 lfo1'><![if !supportLists]><b style='mso-bidi-font-weight:normal'><span
-style='font-size:12.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
-"Arial",sans-serif;mso-fareast-font-family:Arial'><span style='mso-list:Ignore'>6.<span
-style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp; </span></span></span></b><![endif]><b
-style='mso-bidi-font-weight:normal'><span style='font-size:12.0pt;mso-bidi-font-size:
-11.0pt;line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:
-"Times New Roman";mso-fareast-theme-font:minor-fareast'>Viewing results of
-calculation</span></b><span style='font-size:12.0pt;mso-bidi-font-size:11.0pt;
-line-height:107%;font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'> </span><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>–
-User can view calculation results in “Convergence and Results” window by
-clicking button <b style='mso-bidi-font-weight:normal'>Print Scenarios Report
-in Output Window</b>. Scenarios can be sorted in three ways:<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'><![if !supportLists]><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:Arial'><span
-style='mso-list:Ignore'>1)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Table
-Sorting – this is exactly in the same way as scenarios appear in the table.</span><span
-style='font-size:10.0pt;mso-bidi-font-size:11.0pt;line-height:107%;font-family:
-"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:
-minor-fareast'><o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'><![if !supportLists]><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:Arial'><span
-style='mso-list:Ignore'>2)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Most
-Overloaded Branch – scenarios are sorted in descending order starting from the
-one in which appears the highest load of a particular branch (line or
-transformer).<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:39.3pt;text-align:justify;text-indent:-18.0pt;mso-list:l3 level1 lfo4'><![if !supportLists]><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:Arial'><span
-style='mso-list:Ignore'>3)<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;
-</span></span></span><![endif]><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>Active
-Power Losses – scenarios are sorted in descending order starting from the one
-in which appears the highest losses of active power.<o:p></o:p></span></p>
-
-<p class=MsoListParagraph style='margin-top:0cm;margin-right:0cm;margin-bottom:
-3.0pt;margin-left:14.2pt;text-align:justify'><span style='font-family:"Arial",sans-serif;
-mso-fareast-font-family:"Times New Roman";mso-fareast-theme-font:minor-fareast'>In
-the text that follows first scenarios are sorted in accordance to the second
-option: Most Overloaded Branch. First four scenarios are listed because entire
-report contains 8784 scenarios and is textually very large. As can be seen, the
-highest overload occurs in scenario number 8778 in which 110&nbsp;kV line JBOR2
-52 JBOR1 51 1 is loaded around 125.6%, i.e. overloaded 25.6%. Next two are
-scenarios number 8780 and 8516 in which the same line is loaded around 121.8%.
-The fourth one is scenario number 7237 in which line JPANC251 JPANC152 2 is
-loaded around 103.3%.<o:p></o:p></span></p>
-
-<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p>&nbsp;</o:p></span></p>
-
-<p class=MsoNormal style='margin-bottom:3.0pt;text-align:justify'><span
-style='font-family:"Arial",sans-serif;mso-fareast-font-family:"Times New Roman";
-mso-fareast-theme-font:minor-fareast'><o:p>&nbsp;</o:p></span></p>
+<p style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
+"Courier New";mso-fareast-language:#181A'>&nbsp;</span></p>
 
 <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
 normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
-"Courier New";mso-fareast-language:#181A'>-------- Power Flow Case 8778
----------<o:p></o:p></span></p>
+"Courier New";mso-fareast-language:#181A'>                             S Y S T E M        S U M M A R Y</p>
 
-<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
+<p style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
 normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
-"Courier New";mso-fareast-language:#181A'>SYSTEM SWING:VAEC4011 | SWING AREA:BG
-| ACTIVE POWER:4077.1 MW<span style='mso-spacerun:yes'>   </span>REACTIVE
-POWER:1462.6 MVAr <o:p></o:p></span></p>
-
-<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
-"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
-
-<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
-"Courier New";mso-fareast-language:#181A'><span
-style='mso-spacerun:yes'>                             </span>S Y S T E M<span
-style='mso-spacerun:yes'>        </span>S U M M A R Y<o:p></o:p></span></p>
-
-<p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
-normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
-"Courier New";mso-fareast-language:#181A'><o:p>&nbsp;</o:p></span></p>
+"Courier New";mso-fareast-language:#181A'>&nbsp;</span></p>
 
 <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
 normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
@@ -847,13 +653,8 @@ normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
 
 <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
 normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
-"Courier New";mso-fareast-language:#181A'>|AREA|<span
-style='mso-spacerun:yes'>               </span>ACTIVE POWER<span
-style='mso-spacerun:yes'>  </span>[MW]<span
-style='mso-spacerun:yes'>                </span>|<span
-style='mso-spacerun:yes'>       </span>REACTIVE POWER<span
-style='mso-spacerun:yes'>   </span>[MVAr]<span style='mso-spacerun:yes'>     
-</span><span style='mso-spacerun:yes'>       </span>|<o:p></o:p></span></p>
+"Courier New";mso-fareast-language:#181A'>|AREA|               ACTIVE POWER  [MW]                |       REACTIVE POWER   [MVAr]     
+       </p>
 
 <p class=MsoNormal style='margin-bottom:0cm;margin-bottom:.0001pt;line-height:
 normal;mso-layout-grid-align:none;text-autospace:none'><span style='font-family:
